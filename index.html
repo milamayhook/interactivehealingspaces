@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title> ... </title>
 
+	<link rel ="preconnect" href = "https://fonts.googleapis.com">
+	<link rel = "preconnect" href ="https://fonts.gstatic.com" crossorigin>
+	<link href = <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
 <!--leaflet css -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css"
-	integrity="sha256-LJzbbQFquR1Trwrwy++9x2Pl6ipfBZUR8Da0GGJ8Wfo=" crossorigin="anonymous">
-<link rel="stylesheet" href="http://code.ionicframework.com/ionicons/1.5.2/css/ionicons.min.css">
-<link rel="stylesheet" href="css/leaflet.awesome-markers.css">
-<style>
-    html, body {margin: 0;}
-    #map {
-        width: 100%;
-        height: 100vh;
-    }
-</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css=" crossorigin="anonymous">
+<link rel = "stylesheet" href ="style.css"
 </head>
-<body>
+
+	
+	<body>
+		<header class ="bar">
+			<a class ="brand" href ="#intro"> .....</a>
+			<nav aria-label="Main">
+				<a href ="#intro" data-view = "intro" > Introduction </a>
+								<a href ="#framework" data-view = "framework" > Framework </a>
+				<a href ="#map" data-view = "map" > Map </a>
+			</nav>
+		</header>
+		
+
 
     <div id="map"></div>
 </body>
