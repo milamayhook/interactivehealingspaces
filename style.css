@@ -75,11 +75,3 @@ body::after {
     mix-blend-mode: multiply;
 }
 
-figure img {
-    filter:
-        grayscale(100%)
-        contrast(1.2)
-        brightness(1.05);
-
-    border: 1px solid #333;
-}
