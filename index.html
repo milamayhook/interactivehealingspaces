@@ -152,6 +152,32 @@ document.querySelectorAll('figure img').forEach(img => {
   else img.addEventListener('error', drop);
 });
 
+	function buildPhotoPopup(title, photos) {
+  const imgTags = photos
+    .map(src => `<img src="${src}" alt="${title} photo">`)
+    .join('');
+
+  return `
+    <div class="popup-gallery-container">
+      <h4 style="margin: 0 0 4px;">${title}</h4>
+      <p style="margin: 0 0 6px; font-size: 12px; color: #555;">Swipe through to explore</p>
+      <div class="popup-photo-strip">
+        ${imgTags}
+      </div>
+    </div>
+  `;
+}
+
+	const pin1Photos = [ 'pergamonblueprint.jpg', 'pergamonsacredway.jpg', 'pergamontempletelesphorus.jpg', 'pergamoncourtyard.jpg', 'pergamontheatre.jpg', 'pergamontreatment.jpg'];
+	L.marker ([39.1305, 27.1800])
+	.addTo(map)
+	.bindPopup(buildPhotoPopup ('Temple of Asklepios at Pergamon', pin1photos), { maxWidth: 270 });
+
+	const pin2Photos = [ 'mtsinai7.jpg', 'mtsinai1.jpg', 'mtsinai3.jpg', 'mtsinai4.jpg', 'mtsinai5.jpg', 'mtsinai6.jpg'];
+	L.marker ([46.0486, -74.2823])
+	.addTo(map)
+	.bindPopup(buildPhotoPopup ('Mt. Sinai Sanatorium', pin2photos), { maxWidth: 270 });
+
 home();
 </script>
 
