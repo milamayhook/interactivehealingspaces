@@ -74,30 +74,41 @@
   //  <!--map initialization -->
     
 
+
 const map = L.map('map').setView([40, -20], 3);
-//<! -- osm layer -->
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+
+const lyr_streets = L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        maxZoom: 19
+    }
+);
+
+
+const lyr_satellite = L.tileLayer(
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+    }
+);
+
+
+lyr_streets.addTo(map);
+
+
+const baseMaps = {
+    "Street Map": lyr_streets,
+    "Satellite": lyr_satellite
+};
+
+L.control.layers(baseMaps, null, {
+    collapsed: false
 }).addTo(map);
 
-	var lyr_satellite = L.tileLayer(esri_url, {id: 'MapID', maxZoom: 20, tileSize: 512, zoomOffset: -1, attribution: esri_attribution});
-          var lyr_streets   = L.tileLayer(mapbox_url, {id: 'mapbox/streets-v11', maxZoom: 28, tileSize: 512, zoomOffset: -1, attribution: mapbox_attribution});
-          ...
-          var map = L.map('map', {
-            center: [54.17747885048963, -6.337641477584839],
-            zoom: 18,
-            layers: [lyr_satellite, lyr_streets, lg_markers]
-          });
 
-          var baseMaps = {
-              "Streets": lyr_streets,
-              "Satellite": lyr_satellite
-          };
-          var overlayMaps = {
-              "Markers": lg_markers,
-          };
 
-          L.control.layers(baseMaps, overlayMaps).addTo(map);
         
 
 	const panel = document.getElementById('sidepanel');
