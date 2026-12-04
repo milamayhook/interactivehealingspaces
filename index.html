@@ -5,76 +5,126 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title> ... </title>
 
-	<link rel ="preconnect" href = "https://fonts.googleapis.com">
-	<link rel = "preconnect" href ="https://fonts.gstatic.com" crossorigin>
-	<link href = <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+	
 <!--leaflet css -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css=" crossorigin="anonymous">
-<link rel = "stylesheet" href ="style.css"
+<link rel = "stylesheet" href ="style.css">
+</head>
 
-	</head>
 
-	
+<!--my written content -->	
 	<body>
-		<header class ="bar">
-			<a class ="brand" href ="#intro"> .....</a>
-			<nav aria-label="Main">
-				<a href ="#intro" data-view = "intro" > Introduction </a>
-								<a href ="#framework" data-view = "framework" > Framework </a>
-				<a href ="#map" data-view = "map" > Map </a>
-			</nav>
+		<header>
+			<h1> Title </h1>
 		</header>
 		
-<main>
-	<section id ="view-intro" class="page" hidden>
-		<div class="hero"><div class="inner">
-			<h1>< Title /h1>
-				<p class="lede"> introduction text 1 </p>
-			</div></div>
+<div class ="layout">
+	<aside id="sidepanel">
 
-	<div class ="inner text">
-		<p class = "todo" > introduction text 2 </p>
-		<a class="cta" href="#map">Explore the Map!</a>
-	</div>
-	</section>
-	
-</main>
+		
+		<div id="thesis">
+			<p> ....</p>
+			<p> .... </p>
+		</div>
 
-    <div id="map"></div>
-</body>
-</html>
+<article class="site" id="pergamon" data-lat="39.1305" data-lng="27.1800" data-zoom="16" hidden>
+	<button class ="back" type="button">Back to main</button>
+	<h2> The Temple of Asklepios at Pergamon </h2>
 
+   <figure>
+	   <img src ="">
+	   <figcaption> .... </figcaption>
+   </figure>
+<h3> Q1</h3>
+	<p> .. </p>
+
+	<h3> Q2 </h3>
+	<p> ..</p>
+
+	<h3></h3>
+	<p> ..</p>
+</article>
+
+		<article class="site" id="mtsinai" data-lat="46.0486" data-lng="-74.2823" data-zoom="16" hidden>
+	<button class ="back" type="button">Back to main</button>
+	<h2> The Mount Sinai Sanatorium in Mt-Ste-Agathe, Quebec </h2>
+
+   <figure>
+	   <img src ="">
+	   <figcaption> .... </figcaption>
+   </figure>
+<h3> Q1</h3>
+	<p> .. </p>
+
+	<h3> Q2 </h3>
+	<p> ..</p>
+
+	<h3></h3>
+	<p> ..</p>
+</article>
+	</aside>
+
+		<div id ="map" role="application"></div>
 <!--leaflet js -->
-<script type="importmap">
-{
-	"imports": {
-		"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"
-	},
-	"integrity": {
-		"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js": "sha256-wtAeAyJwpxq8jkj3LfBxdh3sPS3xw9kViJv+AtdXLDE="
-	}
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+	
 
-<script type ="module">
     
   //  <!--map initialization -->
-    import {LeafletMap, TileLayer, Marker} from 'leaflet';
+    
 
-const map = new LeafletMap('map').setView([51.505, -0.159], 15);
+const map = L.leafletMap('map').setView([40, -20], 3);
 //<! -- osm layer -->
- new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
-  // Creates a red marker with the coffee icon
-  var redMarker = L.AwesomeMarkers.icon({
-    icon: 'coffee',
-    markerColor: 'red'
+	const panel = document.getElementById('panel');
+const intro = document.getElementById('intro');
+const places = [...document.querySelectorAll('article.place')];
+
+const position = a => [Number(a.dataset.lat), Number(a.dataset.lng)];
+const icon = (era, active) => L.divIcon({
+  className: 'pin ' + era + (active ? ' active' : ''),
+  html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 13]
+});
+
+function home() {
+  intro.hidden = false;
+  places.forEach(a => { a.hidden = true; a.marker.setIcon(icon(a.dataset.era, false)); });
+  if (places.length) map.fitBounds(places.map(position), { padding: [50, 50], maxZoom: 5 });
+}
+
+function show(article) {
+  intro.hidden = true;
+  places.forEach(a => {
+    a.hidden = a !== article;
+    a.marker.setIcon(icon(a.dataset.era, a === article));
   });
-      
-  L.marker([51.941196,4.512291], {icon: redMarker}).addTo(map);
-  
+  panel.scrollTop = 0;
+  map.setView(position(article), Number(article.dataset.zoom) || 15);
+}
+
+places.forEach(a => {
+  const name = a.querySelector('h2').textContent;
+  a.marker = L.marker(position(a), { icon: icon(a.dataset.era), title: name, alt: name })
+    .addTo(map)
+    .on('click', () => show(a));
+});
+
+panel.addEventListener('click', e => { if (e.target.matches('.back')) home(); });
+
+document.querySelectorAll('figure img').forEach(img => {
+  const drop = () => img.closest('figure').remove();
+  if (img.complete && img.naturalWidth === 0) drop();
+  else img.addEventListener('error', drop);
+});
+
+home();
 </script>
 
-<script src="js/leaflet.awesome-markers.js"></script>
+  
+
+</body>
+</html>
