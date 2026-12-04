@@ -7,7 +7,7 @@
 
 	
 <!--leaflet css -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css=" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
 <link rel = "stylesheet" href ="style.css">
 </head>
 
@@ -27,7 +27,7 @@
 			<p> .... </p>
 		</div>
 
-<article class="site" id="pergamon" data-lat="39.1305" data-lng="27.1800" data-zoom="16" hidden>
+<article class="site" id="pergamon" data-lat="39.1305" data-lng="27.1800" data-zoom="16" data-era="ancient" hidden>
 	<button class ="back" type="button">Back to main</button>
 	<h2> The Temple of Asklepios at Pergamon </h2>
 
@@ -45,7 +45,7 @@
 	<p> ..</p>
 </article>
 
-		<article class="site" id="mtsinai" data-lat="46.0486" data-lng="-74.2823" data-zoom="16" hidden>
+		<article class="site" id="mtsinai" data-lat="46.0486" data-lng="-74.2823" data-zoom="16" data-era="modern" hidden>
 	<button class ="back" type="button">Back to main</button>
 	<h2> The Mount Sinai Sanatorium in Mt-Ste-Agathe, Quebec </h2>
 
@@ -64,7 +64,7 @@
 </article>
 	</aside>
 
-		<div id ="map" role="application"></div>
+		<div id ="map" role="application"></div> </div>
 <!--leaflet js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -74,15 +74,15 @@
   //  <!--map initialization -->
     
 
-const map = L.leafletMap('map').setView([40, -20], 3);
+const map = L.map('map').setView([40, -20], 3);
 //<! -- osm layer -->
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
-	const panel = document.getElementById('panel');
-const intro = document.getElementById('intro');
-const places = [...document.querySelectorAll('article.place')];
+	const panel = document.getElementById('sidepanel');
+const intro = document.getElementById('thesis');
+const places = [...document.querySelectorAll('article.site')];
 
 const position = a => [Number(a.dataset.lat), Number(a.dataset.lng)];
 const icon = (era, active) => L.divIcon({
