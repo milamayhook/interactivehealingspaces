@@ -255,9 +255,7 @@ document.querySelectorAll('figure img').forEach(img => {
 	{src:'pergamoncourtyard.jpg', caption: "Entrance courtyard, (Raddato, 2023)"},
 	{ src:'pergamontheatre.jpg', caption: "View of courtyard and Sacred Theatre (Raddato, 2023)"}
 		];
-	L.marker ([39.1305, 27.1800])
-	.addTo(map)
-	.bindPopup(buildPhotoPopup ('Temple of Asklepios at Pergamon', pin1Photos), { maxWidth: 270 });
+	
 
 	const pin2Photos = [ {src: 'mtsinai7.jpg', caption:"Sanatorium first floor plan (Adams and Poutanen, 2009)"},
 						  { src:'mtsinai1.jpg', caption:"Front view of sanitorium (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
@@ -266,11 +264,15 @@ document.querySelectorAll('figure img').forEach(img => {
 						  { src:'mtsinai5.jpg', caption: "View of outbuildings, (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
 						  { src:'mtsinai6.jpg', caption: "Inside view of synagogue (Adams and Poutanen, 2009)"} ];
 	
-	L.marker ([46.0486, -74.2823])
-	.addTo(map)
-	.bindPopup(buildPhotoPopup ('Mt. Sinai Sanatorium', pin2Photos), { maxWidth: 270 });
-
+	
 home();
+
+	const photos = { pergamon: pin1Photos, mtsinai: pin2Photos };
+places.forEach(a => {
+  if (photos[a.id]) {
+    a.marker.bindPopup(buildPhotoPopup(a.querySelector('h2').textContent, photos[a.id]), { maxWidth: 270 });
+  }
+});
 </script>
 
   
