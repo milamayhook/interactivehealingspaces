@@ -61,3 +61,16 @@ css
   margin-top: 4px;
   line-height: 1.3;
 }
+
+css
+body::after {
+  content: "Texturelabs_Paper_337S.png";
+  position: fixed;
+  inset: 0;
+  background-image: url("");
+  background-repeat: repeat;
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 9999;
+}
