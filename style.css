@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 body {margin: 0; height: 100dvh; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
-      font: 18px/1.6 Arial Narrow, sans-serif; color: #222; background: #fff; }
+      font: 18px/1.6 Arial Narrow, sans-serif; color: #222; background: ##e8e5dc; }
 
 header { padding-bottom: .75rem; border-bottom:1px solid #ccc; }
 .layout {flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
@@ -71,6 +71,6 @@ body::after {
 
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.45'/%3E%3C/svg%3E");
 
-    opacity: 0.22;
+    opacity: 0.3;
     mix-blend-mode: multiply;
 }
