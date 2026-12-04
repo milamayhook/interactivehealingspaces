@@ -153,27 +153,43 @@ document.querySelectorAll('figure img').forEach(img => {
 });
 
 	function buildPhotoPopup(title, photos) {
-  const imgTags = photos
-    .map(src => `<img src="${src}" alt="${title} photo">`)
+  const photoItems = photos
+    .map(photo => `
+      <figure class="popup-photo-item">
+        <img src="${photo.src}" alt="${photo.caption || title}">
+        ${photo.caption ? `<figcaption>${photo.caption}</figcaption>` : ''}
+      </figure>
+    `)
     .join('');
 
   return `
     <div class="popup-gallery-container">
       <h4 style="margin: 0 0 4px;">${title}</h4>
-      <p style="margin: 0 0 6px; font-size: 12px; color: #555;">Swipe through to explore</p>
+      <p style="margin: 0 0 6px; font-size: 12px; color: #555;">Swipe or scroll for more &rarr;</p>
       <div class="popup-photo-strip">
-        ${imgTags}
+        ${photoItems}
       </div>
     </div>
   `;
 }
 
-	const pin1Photos = [ 'pergamonblueprint.jpg', 'pergamonsacredway.jpg', 'pergamontempletelesphorus.jpg', 'pergamoncourtyard.jpg', 'pergamontheatre.jpg', 'pergamontreatment.jpg'];
+	const pin1Photos = 
+	{ src ='pergamonblueprint.jpg', caption = "Roman era temple plan (Melfi, 2016)"},
+	{ src ='pergamonsacredway.jpg', caption = "Sacred Way, (Raddato, 2023)"},
+	{ src ='pergamontreatment.jpg', caption = "Treatment Building (Temple of Telesphorus), (Raddato, 2023)"},
+	{src ='pergamoncourtyard.jpg', caption = "Entrance courtyard, (Raddato, 2023)"},
+	{ src ='pergamontheatre.jpg', caption = "View of courtyard and Sacred Theatre (Raddato, 2023)"}
 	L.marker ([39.1305, 27.1800])
 	.addTo(map)
 	.bindPopup(buildPhotoPopup ('Temple of Asklepios at Pergamon', pin1photos), { maxWidth: 270 });
 
-	const pin2Photos = [ 'mtsinai7.jpg', 'mtsinai1.jpg', 'mtsinai3.jpg', 'mtsinai4.jpg', 'mtsinai5.jpg', 'mtsinai6.jpg'];
+	const pin2Photos = [ {src = 'mtsinai7.jpg', caption = "Sanatorium first floor plan (Adams and Poutanen, 2009)"},
+						  { src ='mtsinai1.jpg', caption = "Front view of sanitorium (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"}
+						  {	src ='mtsinai3.jpg', caption = "Side view and surrounding landscape (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"}
+						  { src ='mtsinai4.jpg', caption = "Side view (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"}
+						  { src =	'mtsinai5.jpg', caption = "View of outbuildings, (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"}
+						  { src ='mtsinai6.jpg', caption = "Inside view of synagogue (Adams and Poutanen, 2009)"}
+	
 	L.marker ([46.0486, -74.2823])
 	.addTo(map)
 	.bindPopup(buildPhotoPopup ('Mt. Sinai Sanatorium', pin2photos), { maxWidth: 270 });
