@@ -40,7 +40,7 @@ figcaption { margin-top: .3rem; font-size: .9rem; }
 
 css
 .popup-gallery-container {
-  width: 250px;
+  width: 500px;
 }
 
 .popup-photo-strip {
@@ -51,14 +51,14 @@ css
 }
 
 .popup-photo-item {
-  width: 220px;
+  width: 480px;
   flex-shrink: 0;
   margin: 0; 
 }
 
 .popup-photo-item img {
   width: 100%;
-  height: 150px;
+  height: 300px;
   object-fit: cover;
   border-radius: 4px;
   display: block;
