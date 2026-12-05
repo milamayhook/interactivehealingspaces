@@ -180,22 +180,21 @@ Within the sanatorium itself, the sites contain two fold functions. For example 
     
 
 
-const map = L.map('map').setView([40, -20], 3);
+const map = L.map('map', {
+    layers: [satelliteLayer]
+}).setView([39.1305, 27.1800], 5);
 
-const lyr_streets = L.tileLayer(
-    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+const streetLayer = L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
     {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
+        attribution: '&copy; OpenStreetMap contributors'
     }
 );
 
-
-const lyr_satellite = L.tileLayer(
+const satelliteLayer = L.tileLayer(
     'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     {
-        attribution: 'Tiles &copy; Esri',
-        maxZoom: 19
+        attribution: 'Tiles &copy; Esri'
     }
 );
 
@@ -208,8 +207,9 @@ const baseMaps = {
     "Satellite": lyr_satellite
 };
 
-L.control.layers(baseMaps, null, {
-    collapsed: false
+L.control.layers({
+    "Satellite": satelliteLayer,
+    "Street Map": streetLayer
 }).addTo(map);
 
 
