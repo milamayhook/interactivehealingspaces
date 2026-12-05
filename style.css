@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 body {margin: 0; height: 100dvh; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
-      font: 18px/1.6 Arial Narrow, sans-serif; color: #222; background: ##e8e5dc; }
+      font: 18px/1.6 "Roboto Mono", monospace; color: #222; background: ##e8e5dc; }
 
 header { padding-bottom: .75rem;  }
 .layout {flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr;
@@ -11,8 +11,9 @@ header { padding-bottom: .75rem;  }
 #map {height: 100%; background: #ddd; border: 1px solid #ccc; }
 #map .leaflet-tile-pane {  }
 
-h1, h2, h3, button { font-family: system-ui, sans-serif; line-height:1.25; }
-h1 { font-size: 1.8rem; margin: 0; text-align: center; }
+h1 { font-family: "Jacquard 12", system-ui; font-size: 1.8rem; margin: 0; text-align: center; }
+
+h2, h3, button { font-family: "Roboto Mono", monospace; line-height:1.25; }
 h2 {font-size: 1.4rem; margin: 1rem 0.1rem; }
 h3 { font-size: 1rem; margin: 1.2rem 0.2rem; }
 p { margin: 0 0 .6rem; }
@@ -74,4 +75,19 @@ body::after {
     opacity: 0.3;
     mix-blend-mode: multiply;
 }
+
+
+.roboto-mono-<uniquifier> {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: <weight>;
+  font-style: normal;
+}
+
+.jacquard-12-regular {
+  font-family: "Jacquard 12", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
 
