@@ -50,8 +50,8 @@
 <h4> before March 22 146 A.D., excerpt from <i>Sacred Tales</i> by Aelius Aristides, trans. Behr 1968, 238
 </h4>
 	<p> “Now let us return to the divine baths, whence we digressed. Let the pains, the diseases, and all the dangers be forgot. I was lying, in accordance with a dream vision, between the doors and the latticed gates of the Temple, and the God gave me the following verse as an oracle: "In the evening they flourished by the grassy springs." Then I anointed myself in the open air, in the enclosure of the Temple, and bathed in the Sacred Well, and there was no one, who believed what he saw. And I almost got rid of all my disease, save that when the God gave me signs and now changed my regimen, I was ready to act in this way, but "the evil counsel of my comrades prevailed," (Odyssey 10. 46), who pretending to wisdom and seeming to have a certain cleverness in these matters, explained my dreams rather unnaturally and said that the God expressly indicated that it was necessary to keep to the same things. And I yielded, though unwilling and suspicious, and believing that I myself knew better, but in order that I might not seem to be one who trusts only in himself. And by experience I learned well that I was right. But whatever errors my advisers made, let them be put aside. Yet even these things seem to belong with that which has strong reference to the God. For whenever the God prescribed and clearly stated them, the same regimen and the same actions brought to my body and to my spirit salvation, strength, comfort, ease, high spirits, and every good thing. But when some other person advised me and missed the intention of the God, they brought everything opposite to this. How is this not the greatest sign of the God's power?”
+	</p>
 
-<p>
 	<break></break>
 
 	<p> We can apply Herman’s theory of <i>embedded landscapes</i> to the temple of Pergamon, as well, by asking the same questions. Subject to various eras of rebuilding, the 2nd century AD specifically, at the time of Aelius Aristedes, Hadrian’s building program between 123 and 128 AD added new Roman architecture to the existing Hellenistic structures [29]. Hellenistic in style were three temples and incubation chambers, while the Roman development brought with it a new temple to Zeus-Asklepios, an encompassing courtyard, theatre, library, Propylon, and a rotunda [30]. 
@@ -173,53 +173,31 @@ Within the sanatorium itself, the sites contain two fold functions. For example 
 <!--leaflet js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-	
-
-    
-  //  <!--map initialization -->
-    
-
-
-const map = L.map('map', {
-    layers: [satelliteLayer]
-}).setView([39.1305, 27.1800], 5);
-
+// --- base layers: define these BEFORE the map uses them ---
 const streetLayer = L.tileLayer(
-    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-        attribution: '&copy; OpenStreetMap contributors'
-    }
+  'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }
 );
 
 const satelliteLayer = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    {
-        attribution: 'Tiles &copy; Esri'
-    }
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  { attribution: 'Tiles &copy; Esri', maxZoom: 19 }
 );
 
-
-lyr_streets.addTo(map);
-
-
-const baseMaps = {
-    "Street Map": lyr_streets,
-    "Satellite": lyr_satellite
-};
+// --- map ---
+const map = L.map('map', { layers: [satelliteLayer] })
+  .setView([39.1305, 27.1800], 5);
 
 L.control.layers({
-    "Satellite": satelliteLayer,
-    "Street Map": streetLayer
+  "Satellite": satelliteLayer,
+  "Street Map": streetLayer
 }).addTo(map);
 
-
-
-        
-
-	const panel = document.getElementById('sidepanel');
+// --- page elements ---
+const panel = document.getElementById('sidepanel');
 const intro = document.getElementById('thesis');
 const places = [...document.querySelectorAll('article.site')];
-	const backHome = document.getElementById('back-home');
+const backHome = document.getElementById('back-home');
 
 const position = a => [Number(a.dataset.lat), Number(a.dataset.lng)];
 const icon = (era, active) => L.divIcon({
@@ -228,33 +206,26 @@ const icon = (era, active) => L.divIcon({
 });
 
 function home() {
-    intro.hidden = false;
-    backHome.hidden = true;
-
-    places.forEach(a => {
-        a.hidden = true;
-        a.marker.setIcon(icon(a.dataset.era, false));
-    });
-
-    if (places.length) {
-        map.fitBounds(places.map(position), {
-            padding: [50, 50],
-            maxZoom: 5
-        });
-    }
+  intro.hidden = false;
+  backHome.hidden = true;
+  places.forEach(a => {
+    a.hidden = true;
+    a.marker.setIcon(icon(a.dataset.era, false));
+  });
+  if (places.length) {
+    map.fitBounds(places.map(position), { padding: [50, 50], maxZoom: 5 });
+  }
 }
 
 function show(article) {
-    intro.hidden = true;
-    backHome.hidden = false;
-
-    places.forEach(a => {
-        a.hidden = a !== article;
-        a.marker.setIcon(icon(a.dataset.era, a === article));
-    });
-
-    panel.scrollTop = 0;
-    map.setView(position(article), Number(article.dataset.zoom) || 15);
+  intro.hidden = true;
+  backHome.hidden = false;
+  places.forEach(a => {
+    a.hidden = a !== article;
+    a.marker.setIcon(icon(a.dataset.era, a === article));
+  });
+  panel.scrollTop = 0;
+  map.setView(position(article), Number(article.dataset.zoom) || 15);
 }
 
 places.forEach(a => {
@@ -266,61 +237,51 @@ places.forEach(a => {
 
 backHome.addEventListener('click', home);
 
-document.querySelectorAll('figure img').forEach(img => {
-  const drop = () => img.closest('figure').remove();
-  if (img.complete && img.naturalWidth === 0) drop();
-  else img.addEventListener('error', drop);
-});
+// --- popups ---
+function buildPhotoPopup(title, photos) {
+  const photoItems = photos.map(photo => `
+    <figure class="popup-photo-item">
+      <img src="${photo.src}" alt="${photo.caption || title}">
+      ${photo.caption ? `<figcaption>${photo.caption}</figcaption>` : ''}
+    </figure>
+  `).join('');
 
-	function buildPhotoPopup(title, photos) {
-  const photoItems = photos
-    .map(photo => `
-      <figure class="popup-photo-item">
-        <img src="${photo.src}" alt="${photo.caption || title}">
-        ${photo.caption ? `<figcaption>${photo.caption}</figcaption>` : ''}
-      </figure>
-    `)
-    .join('');
-
-  return {`
+  return `
     <div class="popup-gallery-container">
-      <h4 style="margin: 0 0 4px;">${title}</h4>
-      <p style="margin: 0 0 6px; font: "Roboto Mono", monospace; font-size: 12px; color: #594248; </p>
-      <div class="popup-photo-strip">
-        ${photoItems}
-      </div>
+      <h4 style="margin: 0 0 8px;">${title}</h4>
+      <div class="popup-photo-strip">${photoItems}</div>
     </div>
   `;
 }
 
-	const pin1Photos = [
-	{ src:'pergamonblueprint.jpg', caption: "Roman era temple plan (Melfi, 2016)"},
-	{ src:'pergamonsacredway.jpg', caption:"Sacred Way, (Raddato, 2023)"},
-	{ src:'pergamontreatment.jpg', caption: "Treatment Building (Temple of Telesphorus), (Raddato, 2023)"},
-	{src:'pergamoncourtyard.jpg', caption: "Entrance courtyard, (Raddato, 2023)"},
-	{ src:'pergamontheatre.jpg', caption: "View of courtyard and Sacred Theatre (Raddato, 2023)"}
-		];
-	
+const pin1Photos = [
+  { src: 'pergamonblueprint.jpg', caption: "Roman era temple plan (Melfi, 2016)" },
+  { src: 'pergamonsacredway.jpg', caption: "Sacred Way, (Raddato, 2023)" },
+  { src: 'pergamontreatment.jpg', caption: "Treatment Building (Temple of Telesphorus), (Raddato, 2023)" },
+  { src: 'pergamoncourtyard.jpg', caption: "Entrance courtyard, (Raddato, 2023)" },
+  { src: 'pergamontheatre.jpg', caption: "View of courtyard and Sacred Theatre (Raddato, 2023)" }
+];
 
-	const pin2Photos = [ {src: 'mtsinai7.jpg', caption:"Sanatorium first floor plan (Adams and Poutanen, 2009)"},
-						  { src:'mtsinai1.jpg', caption:"Front view of sanitorium (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
-						  {	src:'mtsinai3.jpg', caption:"Side view and surrounding landscape (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
-						  { src:'mtsinai4.jpg', caption: "Side view (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
-						  { src:'mtsinai5.jpg', caption: "View of outbuildings, (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work"},
-						  { src:'mtsinai6.jpg', caption: "Inside view of synagogue (Adams and Poutanen, 2009)"} ];
-	
-	
-home();
+const pin2Photos = [
+  { src: 'mtsinai7.jpg', caption: "Sanatorium first floor plan (Adams and Poutanen, 2009)" },
+  { src: 'mtsinai1.jpg', caption: "Front view of sanitorium (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work" },
+  { src: 'mtsinai3.jpg', caption: "Side view and surrounding landscape (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work" },
+  { src: 'mtsinai4.jpg', caption: "Side view (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work" },
+  { src: 'mtsinai5.jpg', caption: "View of outbuildings, (SPEK, 2003), Included for educational and research purposes; not intended as a substitute for the original work" },
+  { src: 'mtsinai6.jpg', caption: "Inside view of synagogue (Adams and Poutanen, 2009)" }
+];
 
-	const photos = { pergamon: pin1Photos, mtsinai: pin2Photos };
+const photos = { pergamon: pin1Photos, mtsinai: pin2Photos };
 places.forEach(a => {
   if (photos[a.id]) {
-    a.marker.bindPopup(buildPhotoPopup(a.querySelector('h2').textContent, photos[a.id]), 
-					   { maxWidth: 560,
-        minWidth: 520,
-        autoPan: true} );
+    a.marker.bindPopup(
+      buildPhotoPopup(a.querySelector('h2').textContent, photos[a.id]),
+      { maxWidth: 560, minWidth: 520, autoPan: true }
+    );
   }
 });
+
+home();
 </script>
 
   
