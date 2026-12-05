@@ -141,3 +141,12 @@ body::after {
 .footer-button[hidden] {
     display: none;
 }
+
+.leaflet-container,
+.leaflet-popup-content-wrapper,
+.leaflet-popup-content,
+.popup-gallery-container,
+.popup-gallery-container h4,
+.popup-photo-item figcaption {
+  font-family: "Roboto Mono", monospace;
+}
