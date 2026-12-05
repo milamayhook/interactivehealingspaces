@@ -223,6 +223,7 @@ L.control.layers(baseMaps, null, {
 	const panel = document.getElementById('sidepanel');
 const intro = document.getElementById('thesis');
 const places = [...document.querySelectorAll('article.site')];
+	const backHome = document.getElementById('back-home');
 
 const position = a => [Number(a.dataset.lat), Number(a.dataset.lng)];
 const icon = (era, active) => L.divIcon({
@@ -231,19 +232,33 @@ const icon = (era, active) => L.divIcon({
 });
 
 function home() {
-  intro.hidden = false;
-  places.forEach(a => { a.hidden = true; a.marker.setIcon(icon(a.dataset.era, false)); });
-  if (places.length) map.fitBounds(places.map(position), { padding: [50, 50], maxZoom: 5 });
+    intro.hidden = false;
+    backHome.hidden = true;
+
+    places.forEach(a => {
+        a.hidden = true;
+        a.marker.setIcon(icon(a.dataset.era, false));
+    });
+
+    if (places.length) {
+        map.fitBounds(places.map(position), {
+            padding: [50, 50],
+            maxZoom: 5
+        });
+    }
 }
 
 function show(article) {
-  intro.hidden = true;
-  places.forEach(a => {
-    a.hidden = a !== article;
-    a.marker.setIcon(icon(a.dataset.era, a === article));
-  });
-  panel.scrollTop = 0;
-  map.setView(position(article), Number(article.dataset.zoom) || 15);
+    intro.hidden = true;
+    backHome.hidden = false;
+
+    places.forEach(a => {
+        a.hidden = a !== article;
+        a.marker.setIcon(icon(a.dataset.era, a === article));
+    });
+
+    panel.scrollTop = 0;
+    map.setView(position(article), Number(article.dataset.zoom) || 15);
 }
 
 places.forEach(a => {
@@ -253,7 +268,7 @@ places.forEach(a => {
     .on('click', () => show(a));
 });
 
-panel.addEventListener('click', e => { if (e.target.matches('.back')) home(); });
+backHome.addEventListener('click', home);
 
 document.querySelectorAll('figure img').forEach(img => {
   const drop = () => img.closest('figure').remove();
