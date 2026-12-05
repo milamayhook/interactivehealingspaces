@@ -24,8 +24,16 @@ img { display: block; max-width: 100%; height: auto; border: 1px solid #ccc; fil
 figcaption { margin-top: .3rem; font-size: .9rem; }
 
 .pin { display: grid; place-items: center; background: none; border: 0; }
-.pin span { width: 20px; height: 20px; background: #222; border: 3px solid #fff; box-shadow: 0 0 0 2px #222; }
-.pin.active span { background: #fff; border-color: #222; box-shadow: none; }
+
+.pin span { width:  20px;
+    height: 20px;
+    background: #222;
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    box-shadow: 0 0 0 2px #222;
+    transform: rotate(-45deg); }
+
+.pin.active span { background: #fff; border-color: #222;  box-shadow: 0 0 0 2px #222; }
 
 @media (max-width: 800px) { body { padding: 1rem; } .layout {grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0,1fr); gap: 1rem; }
                            #map { order: -1; } }
