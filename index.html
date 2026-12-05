@@ -277,7 +277,10 @@ home();
 	const photos = { pergamon: pin1Photos, mtsinai: pin2Photos };
 places.forEach(a => {
   if (photos[a.id]) {
-    a.marker.bindPopup(buildPhotoPopup(a.querySelector('h2').textContent, photos[a.id]), { maxWidth: 270 });
+    a.marker.bindPopup(buildPhotoPopup(a.querySelector('h2').textContent, photos[a.id]), 
+					   { maxWidth: 560,
+        minWidth: 520,
+        autoPan: true} );
   }
 });
 </script>
