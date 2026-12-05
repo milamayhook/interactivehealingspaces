@@ -7,7 +7,7 @@ header { padding-bottom: .75rem;  }
          grid-template-rows: minmax(0, 1fr); gap: 1.5rem; }
 :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 
-#sidepanel { overflow-y: auto; padding: 1.5rem; background: #eeece4; }
+#sidepanel { overflow-y: auto; padding: 1.5rem; background: #F2E6D0}
 #map {height: 100%; background: #ddd; border: 1px solid #ccc; }
 #map .leaflet-tile-pane {  }
 
