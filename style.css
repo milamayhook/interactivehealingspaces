@@ -7,7 +7,7 @@ header { padding-bottom: .75rem;  }
          grid-template-rows: minmax(0, 1fr); gap: 1.5rem; }
 :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
 
-#sidepanel { overflow-y: auto; padding: 1.5rem;  }
+#sidepanel { overflow-y: auto; padding: 1.5rem; background: #eeece4; }
 #map {height: 100%; background: #ddd; border: 1px solid #ccc; }
 #map .leaflet-tile-pane {  }
 
@@ -19,7 +19,9 @@ h3 { font-size: 1rem; margin: 1.2rem 0.2rem; }
 p { margin: 0 0 .6rem; }
 button { padding: .35rem .8rem; cursor: pointer; background: #fff; border: 1px solid #222; border-radius: 3px; }
 
-figure { margin: 1rem 0; } 
+figure { border: 1px solid #555;
+    padding: 8px;
+    background: #f1eee5; box-shadow: 2px 2px 0 rgba(0,0,0,0.18); } 
 img { display: block; max-width: 100%; height: auto; border: 1px solid #ccc; filter: contrast(1.2) brightness(1.05); }
 figcaption { margin-top: .3rem; font-size: .9rem; }
 
