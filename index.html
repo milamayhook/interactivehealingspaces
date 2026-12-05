@@ -76,8 +76,8 @@ First it starts by guiding patients in through the ceremonial road to the propyl
 </p>
 </article>
 
-		<article class="site" id="mtsinai" data-lat="46.0486" data-lng="-74.2823" data-zoom="16" data-era="modern" hidden>
-	
+		<article class="site" id="mtsinai" data-lat="46.0538" data-lng="-74.2341" data-zoom="16" data-era="modern" hidden>
+
 	<h2> The Mount Sinai Sanatorium at Ste-Agathe-des-Monts, Quebec </h2>
 
 			<h3> The Mount Sinai Sanatorium at Ste-Agathe-des-Monts, QC</h3>
@@ -173,7 +173,7 @@ Within the sanatorium itself, the sites contain two fold functions. For example 
 <!--leaflet js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-// --- base layers: define these BEFORE the map uses them ---
+
 const streetLayer = L.tileLayer(
   'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
   { attribution: '&copy; OpenStreetMap contributors', maxZoom: 19 }
@@ -184,7 +184,7 @@ const satelliteLayer = L.tileLayer(
   { attribution: 'Tiles &copy; Esri', maxZoom: 19 }
 );
 
-// --- map ---
+
 const map = L.map('map', { layers: [satelliteLayer] })
   .setView([39.1305, 27.1800], 5);
 
@@ -193,7 +193,7 @@ L.control.layers({
   "Street Map": streetLayer
 }).addTo(map);
 
-// --- page elements ---
+
 const panel = document.getElementById('sidepanel');
 const intro = document.getElementById('thesis');
 const places = [...document.querySelectorAll('article.site')];
@@ -237,7 +237,7 @@ places.forEach(a => {
 
 backHome.addEventListener('click', home);
 
-// --- popups ---
+
 function buildPhotoPopup(title, photos) {
   const photoItems = photos.map(photo => `
     <figure class="popup-photo-item">
